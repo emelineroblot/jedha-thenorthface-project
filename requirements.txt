@@ -1,0 +1,17 @@
+# The North Face - projet ML non supervise
+# Installation :
+#   pip install -r requirements.txt
+#   python -m spacy download en_core_web_sm
+
+pandas==2.3.1
+numpy==2.3.1
+scikit-learn==1.7.2
+spacy==3.8.11
+wordcloud==1.9.6
+matplotlib==3.10.6
+seaborn==0.13.2
+joblib==1.5.2
+
+# Environnement d'execution du notebook
+jupyter>=1.0
+notebook>=7.0

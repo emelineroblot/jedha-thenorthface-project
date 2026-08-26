@@ -1,1 +1,5 @@
 Contexte_projet.txt
+docs/
+models/*.joblib
+.ipynb_checkpoints/
+__pycache__/

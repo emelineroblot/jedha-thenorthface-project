@@ -1,301 +1,250 @@
-# The North Face - Projet Machine Learning Non Supervisé
+# The North Face — Projet Machine Learning Non Supervisé
 
-## 🎯 Vue d'ensemble du projet
-
-Ce projet applique des techniques de **machine learning non supervisé** pour analyser le catalogue e-commerce de The North Face. L'objectif est d'augmenter les ventes en ligne en implémentant deux solutions majeures :
-
-1. **Système de recommandation de produits** - Suggérer des produits similaires aux utilisateurs basés sur les descriptions
-2. **Restructuration du catalogue** - Extraire des thèmes latents pour améliorer la navigation et la catégorisation des produits
-
-**Dataset** : 500 descriptions de produits du catalogue The North Face
+Analyse non supervisée du catalogue produits de The North Face (500 descriptions) pour deux usages
+identifiés par le département marketing : un **système de recommandation** de produits similaires, et
+une **restructuration du catalogue** par extraction de thèmes latents.
 
 ---
 
 ## 💼 Contexte business
 
-The North Face, fondée en 1968, est une entreprise américaine de produits de loisirs outdoor qui fabrique des vêtements, des chaussures et de l'équipement outdoor. Le département marketing souhaite tirer parti du machine learning pour :
+The North Face, fondée en 1968, produit des vêtements, chaussures et équipements outdoor. Le
+département marketing souhaite exploiter le machine learning pour augmenter les ventes en ligne :
 
-- **Augmenter les taux de conversion** en affichant des recommandations de produits pertinentes
-- **Améliorer l'expérience utilisateur** avec une meilleure organisation du catalogue
-- **Challenger les catégories existantes** en utilisant des insights data-driven
-- **Implémenter une section "Vous pourriez aussi aimer..."** sur les pages produits
+- afficher une section « Vous pourriez aussi aimer… » sur chaque fiche produit ;
+- challenger les catégories de navigation existantes avec des regroupements issus des données.
+
+---
+
+## 🎯 Objectifs et contraintes
+
+| Partie | Objectif | Contrainte de l'énoncé | Résultat |
+|---|---|---|---|
+| 1 | Clustering DBSCAN sur matrice TF-IDF | métrique `cosine`, **10 à 20 clusters**, pas trop d'outliers | **20 clusters**, 13,4 % d'outliers |
+| 2 | `find_similar_items(item_id)` + interface `input()` | retourner **une liste de 5 ids** du même cluster | liste de 5 ids, couverture 100 % |
+| 3 | Topic modeling LSA (`TruncatedSVD`) | **10 à 20 topics**, matrice dans `topic_encoded_df` | 15 topics, 38,1 % de variance |
 
 ---
 
 ## 📊 Jeu de données
 
-**Source** : Catalogue de produits The North Face
-**Format** : Fichier CSV (`data-thenorthface.csv`)
-**Taille** : 500 produits
+`data-thenorthface.csv` — 500 lignes, 2 colonnes (`id`, `description`).
 
-### Structure des données
-```
-id,description
-1,"Active classic boxers - There's a reason why our boxers are a cult..."
-2,"Active sport boxer briefs - Skinning up Glory requires enough..."
-...
-```
-
-### Statistiques
-- **Colonnes** : 2 (id, description)
-- **Longueur des descriptions** : Varie de 200 à 2000+ caractères
-- **Contenu** : Balises HTML, caractéristiques produits, détails des tissus, poids, origine
+- 417 références distinctes : **83 titres sont dupliqués** (déclinaisons de coloris ou de taille avec
+  des descriptions quasi identiques). Ce doublonnage est traité dans le recommandeur.
+- Descriptions de 416 à 3 540 caractères (médiane 1 046), contenant des balises HTML
+  (`<br>`, `<b>`, `<li>`, `<ul>`), les caractéristiques techniques, la composition et le poids.
 
 ---
 
 ## 🛠️ Stack technique
 
-### Bibliothèques principales
-```python
-# Traitement des données
-pandas, numpy
-
-# NLP & Traitement de texte
-spacy (en_core_web_sm)
-scikit-learn (TfidfVectorizer)
-
-# Machine Learning
-sklearn.cluster.DBSCAN
-sklearn.decomposition.TruncatedSVD
-
-# Visualisation
-matplotlib, seaborn
-wordcloud
+```
+pandas, numpy                      manipulation des données
+spacy (en_core_web_sm)             tokenisation, stop words, lemmatisation
+scikit-learn                       TfidfVectorizer, DBSCAN, TruncatedSVD, silhouette_score
+matplotlib, seaborn, wordcloud     visualisation
+joblib                             sauvegarde des artefacts
 ```
 
-### Environnement
-- **Python** : 3.8+
-- **Jupyter Notebook** : Pour l'analyse interactive
+Versions figées dans `requirements.txt`. Python 3.8+.
+
+---
+
+## 🚀 Installation
+
+```bash
+git clone <repository-url>
+cd jedha-thenorthface-project
+
+pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+
+jupyter notebook thenorthface_ml_analysis.ipynb
+```
+
+Le notebook s'exécute intégralement de bout en bout (`Restart & Run All`) : la cellule interactive
+est bornée et détecte l'absence d'entrée standard, elle ne bloque donc jamais l'exécution.
 
 ---
 
 ## 📁 Structure du projet
 
 ```
-thenorthface_project/
-├── README.md                          # Documentation du projet
-├── Contexte_projet.txt                # Brief et exigences du projet
-├── data-thenorthface.csv              # Dataset (500 produits)
-├── thenorthface_ml_analysis.ipynb     # Notebook Jupyter principal
-└── .gitignore                         # Fichier git ignore
+jedha-thenorthface-project/
+├── README.md
+├── requirements.txt
+├── data-thenorthface.csv              # dataset (500 produits)
+├── thenorthface_ml_analysis.ipynb     # notebook principal
+└── models/                            # artefacts générés par le notebook
+    └── products_labelled.csv          # id, titre, cluster, topic principal
 ```
 
 ---
 
-## 🔑 Fonctionnalités clés
+## 🔑 Démarche
 
-### 1. Pipeline de preprocessing de texte
-- **Nettoyage HTML** : Suppression des balises `<br>`, `<b>`, `<li>`, `<ul>`
-- **Normalisation** : Conversion en minuscules, suppression de la ponctuation
-- **Tokenisation** : Tokenisation basée sur spaCy
-- **Suppression des stop words** : Filtrage des mots vides anglais
-- **Lemmatisation** : Réduction des mots à leur forme de base
-- **Encodage TF-IDF** : Conversion du texte en vecteurs numériques (matrice 500×1000)
+### 1. Preprocessing
+
+Nettoyage HTML → suppression de la ponctuation → tokenisation spaCy → stop words → lemmatisation →
+TF-IDF (500 × 1000, unigrammes + bigrammes, `min_df=2`, `max_df=0.8`, sparsité 92,78 %).
+
+Deux choix explicités dans le notebook parce qu'ils changent le résultat :
+
+- **la lemmatisation précède le passage en minuscules** — le lemmatiseur spaCy s'appuie sur le POS
+  tagging, sensible à la casse ;
+- **les chiffres sont conservés** — le catalogue est structuré autour de gammes numérotées
+  (`Cap 1/2/3`, `Merino 1/2/3`) et de compositions (`82 % nylon, 18 % élasthanne`). Les supprimer
+  reviendrait à confondre `Merino 1` et `Merino 3`. Mesuré à paramétrage identique (`eps=0.55`,
+  `min_samples=5`) : 20 clusters et silhouette 0,298 en les conservant, contre 23 clusters — hors de
+  la fourchette imposée — et 0,280 en les supprimant.
 
 ### 2. Clustering DBSCAN
-- **Algorithme** : Density-Based Spatial Clustering of Applications with Noise
-- **Métrique de distance** : Similarité cosine (optimale pour les données textuelles)
-- **Paramètres** :
-  - `eps=0.5` (distance maximale entre échantillons)
-  - `min_samples=2` (taille minimale de cluster)
-- **Résultat** : 64 clusters + 38 outliers
 
-**Exemples de clusters** :
-- **Cluster 0** : Sous-vêtements & base layers (boxers, bottoms)
-- **Cluster 2** : Pantalons alpine
-- **Cluster 3** : Vestes techniques (jkt, vest)
-- **Cluster 33** : Collection Merino
-- **Cluster 57** : Chemises Sol Patrol
+Les hyperparamètres ne sont pas fixés arbitrairement : le notebook trace une **courbe k-distance**
+puis balaie une **grille `eps × min_samples`** (30 combinaisons), dont 8 respectent la contrainte
+10–20 clusters. Le choix se justifie par trois critères simultanés :
+
+| eps | min_samples | clusters | outliers | plus gros cluster | silhouette | verdict |
+|---|---|---|---|---|---|---|
+| 0.45 | 6 | 17 | **52,2 %** | 12,2 % | 0,551 | rejeté — trop d'outliers |
+| **0.55** | **5** | **20** | **13,4 %** | **12,2 %** | **0,298** | **retenu** |
+| 0.60 | 5 | 11 | 7,8 % | **58,6 %** | 0,171 | rejeté — cluster hégémonique |
+| 0.60 | 2 | 18 | 1,4 % | **65,6 %** | 0,100 | rejeté — cluster hégémonique |
+
+Le silhouette seul est trompeur : il récompense mécaniquement `eps=0.45`, qui écarte pourtant plus de
+la moitié du catalogue. À l'inverse, au-delà de `eps=0.57` le graphe de densité percole et un cluster
+unique absorbe jusqu'à 66 % des produits.
+
+**Les 20 clusters obtenus correspondent à des catégories métier lisibles :**
+
+| Cluster | Taille | Thème |
+|---|---|---|
+| 0 | 52 | Imperméables Deluge DWR (vestes, pantalons) |
+| 1 | 21 | Bagagerie (sacs, sangles, compartiments) |
+| 2 | 20 | Maillots de bain (82 % nylon / 18 % élasthanne) |
+| 3 | 41 | Shorts et pantalons nylon |
+| 4 | 43 | Sous-vêtements Gladiodor (anti-odeur) |
+| 5 | 61 | T-shirts coton imprimés |
+| 6 | 40 | Coton bio, pantalons canvas |
+| 9 | 53 | Sweats et polaires |
+| 10 | 23 | Protection solaire UPF |
+| 11 | 9 | Chaussettes laine mérinos |
+| 12 | 15 | Gamme Merino |
+| 15 | 7 | Waders Watermaster |
+| 19 | 6 | Casquettes et chapeaux |
 
 ### 3. Système de recommandation
-- **Fonction** : `find_similar_items(item_id, n_recommendations=5)`
-- **Logique** : Retourne 5 produits du même cluster
-- **Taux de succès** : 92.4% (fonctionne pour tous les produits non-outliers)
-- **Cas d'usage** : Section "Vous pourriez aussi aimer..." sur les pages produits
 
-**Exemple** :
-```python
-# Entrée : Product ID 200 (Merino 1 graphic t-shirt)
-# Sortie : 5 produits similaires
-# → Merino 2 bottoms
-# → Merino 3 pants
-# → Merino 1 crew
-# → Merino 2 bottoms
-# → Merino 2 crew
+`find_similar_items(item_id) -> list[int]` renvoie les ids de 5 produits du même cluster, avec trois
+raffinements :
+
+- **classement par similarité cosine** décroissante avec le produit source, au lieu d'une sélection
+  arbitraire parmi les membres du cluster ;
+- **dédoublonnage sur le titre**, pour ne pas proposer deux fois la même référence ;
+- **repli sur la similarité globale** pour les 13,4 % de produits outliers *(extension hors énoncé,
+  désactivable via `fallback_for_outliers=False`)*.
+
+```
+Produit consulté : ID 200 — Merino 1 graphic t-shirt  [cluster 12]
+  1. ID 265 — Merino 1 t-shirt
+  2. ID 260 — Merino 1 crew
+  3. ID 201 — Merino 1 tank
+  4. ID 266 — Merino 2 bottoms
+  5. ID 269 — Merino 2 t-shirt
 ```
 
-### 4. Topic Modeling LSA
-- **Algorithme** : Latent Semantic Analysis (TruncatedSVD)
-- **Topics extraits** : 15 thèmes latents
-- **Variance expliquée** : 37.60%
-- **Résultat** : Distribution des topics pour chaque produit + assignation du topic principal
-
-**Principaux topics découverts** :
-| Topic | Mots-clés | Catégorie |
-|-------|-----------|-----------|
-| 0 | organic, cotton, shirt, recycled | Vêtements éco-responsables |
-| 1 | pocket, polyester, water, dwr, zipper | Vêtements techniques imperméables |
-| 3 | merino, wool, odor control | Collection Merino |
-| 5 | nylon, sun protection, upf | Protection solaire |
-| 7 | strap, shoulder, mesh | Sacs & équipement |
-| 11 | fleece, waterproof, hood | Vestes polaires |
-
-### 5. Interface de recommandation interactive
-- **Entrée utilisateur** : ID de produit
-- **Sortie** :
-  - Détails du produit source
-  - 5 produits similaires recommandés
-  - Information sur le cluster
-- **Sortie** : Taper 'quit' ou 'q'
-
----
-
-## 🚀 Installation
-
-### Prérequis
-```bash
-# Python 3.8 ou supérieur
-python --version
-```
-
-### Étape 1 : Cloner le repository
-```bash
-git clone <repository-url>
-cd thenorthface_project
-```
-
-### Étape 2 : Installer les dépendances
-```bash
-# Installer les packages requis
-pip install pandas numpy scikit-learn spacy wordcloud matplotlib seaborn
-
-# Télécharger le modèle anglais de spaCy
-python -m spacy download en_core_web_sm
-```
-
-### Étape 3 : Vérifier l'installation
-```bash
-# Lancer Jupyter Notebook
-jupyter notebook thenorthface_ml_analysis.ipynb
-```
-
----
-
-## 💻 Utilisation
-
-### Option 1 : Exécuter l'analyse complète
-Ouvrir `thenorthface_ml_analysis.ipynb` dans Jupyter et exécuter toutes les cellules séquentiellement.
-
-### Option 2 : Utiliser le système de recommandation
-```python
-import pandas as pd
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.cluster import DBSCAN
-import spacy
-
-# Charger les données
-df = pd.read_csv('data-thenorthface.csv')
-
-# Prétraitement & clustering (voir le notebook pour le pipeline complet)
-# ...
-
-# Obtenir des recommandations
-recommendations = find_similar_items(item_id=200, n_recommendations=5)
-print(recommendations)
-```
-
-### Option 3 : Mode interactif
-Exécuter la cellule du système de recommandation interactif dans le notebook :
-```python
-# Entrée : 200
-# Sortie :
-# 📦 Vous avez choisi le produit ID 200 :
-#    Merino 1 graphic t
-#    Cluster: 33
-#
-# ✨ Produits similaires que vous pourriez aimer :
-#    1. ID 266: Merino 2 bottoms
-#    2. ID 270: Merino 3 pants
-#    ...
-```
-
----
-
-## 📈 Résultats & Performance
-
-### Clustering DBSCAN
 | Métrique | Valeur |
-|----------|--------|
-| **Produits totaux** | 500 |
-| **Clusters créés** | 64 |
-| **Produits clusterisés** | 462 (92.4%) |
-| **Outliers** | 38 (7.6%) |
-| **Features TF-IDF** | 1000 |
-| **Sparsité de la matrice** | 92.97% |
+|---|---|
+| Produits avec 5 recommandations | 466 / 500 (93,2 %) |
+| Produits avec au moins 1 recommandation | 500 / 500 (100 %) |
+| Couverture sans le repli outliers | 86,6 % |
 
-### Topic Modeling LSA
-| Métrique | Valeur |
-|----------|--------|
-| **Topics extraits** | 15 |
-| **Variance expliquée** | 37.60% |
-| **Itérations du modèle** | 100 |
+Une interface `run_interactive_demo()` pilotée par `input()` permet de saisir un id et d'obtenir les
+suggestions, conformément à l'énoncé.
 
-### Système de recommandation
-| Métrique | Valeur |
-|----------|--------|
-| **Taux de succès** | 92.4% |
-| **Couverture** | Tous les produits non-outliers |
-| **Recommandations par requête** | 5 |
-| **Temps de réponse** | < 100ms (estimé) |
+### 4. Topic modeling LSA
 
-### Visualisations produites
-✅ Histogrammes de distribution des tailles de clusters
-✅ Word clouds pour chaque cluster (64 au total)
-✅ Word clouds pour chaque topic (15 au total)
-✅ Matrice de confusion : Clusters vs Topics
-✅ Graphique en barres de la distribution des topics
+`TruncatedSVD` à 15 composantes, matrice sauvegardée dans `topic_encoded_df` (500 × 15), 38,11 % de
+variance expliquée.
+
+**Point d'attention traité dans le notebook :** un `argmax` naïf sur la sortie de la SVD envoie 51,8 %
+des produits sur le topic 0. La matrice TF-IDF n'étant pas centrée, la première composante capte la
+*direction moyenne du corpus* — elle est positive pour les 500 documents et d'amplitude 3,4 fois
+supérieure à la suivante. Ce n'est pas un thème. Le topic principal est donc déterminé sur les
+composantes 1 à 14 ; le topic majoritaire ne pèse alors plus que 26,8 % du catalogue.
+
+Les wordclouds de topics sont construits à partir des poids du modèle (`lsa_model.components_`) et
+non des documents assignés : c'est la représentation fidèle du thème latent.
+
+Thèmes principaux extraits :
+
+| Topic | Mots-clés | Lecture |
+|---|---|---|
+| 1 | pocket, polyester, water, dwr, zipper | technique déperlant |
+| 2 | organic, cotton, button, tencel | coton bio |
+| 3 | merino, odor, control, gladiodor | anti-odeur / mérinos |
+| 4 | 82 nylon, 18 spandex, coverage | maillots de bain |
+| 7 | strap, shoulder strap, mesh, compartment | bagagerie |
+| 8 | sun, 30 upf, sun protection | protection solaire |
+| 12 | fleece, waterproof, microfiber, barrier | polaires et coupe-vent |
 
 ---
 
-## 💡 Insights Business
+## 📈 Résultats
 
-### 1. Opportunités de restructuration du catalogue
-Basé sur les 15 topics découverts, The North Face peut créer de nouvelles catégories de navigation :
+| Métrique | Valeur |
+|---|---|
+| Produits analysés | 500 (417 références distinctes) |
+| Matrice TF-IDF | 500 × 1000, sparsité 92,78 % |
+| Clusters DBSCAN | 20 |
+| Outliers | 67 (13,4 %) |
+| Plus gros cluster | 61 produits (12,2 %) |
+| Score silhouette (cosine) | 0,298 |
+| Couverture du recommandeur | 100 % (93,2 % avec 5 suggestions) |
+| Topics LSA | 15 |
+| Variance expliquée | 38,11 % |
 
-**Structure de menu proposée** :
-- 🧶 **Collection Merino** (Topics 3, 4) - Produits en laine, contrôle des odeurs
-- ☀️ **Protection Solaire** (Topics 5, 8) - Vêtements UPF, essentiels d'été
-- 🌱 **Organic & Éco** (Topics 0, 2) - Matériaux durables, recyclés
-- 💧 **Imperméables Techniques** (Topics 1, 11) - DWR, polaires, vestes
-- 🎒 **Accessoires & Sacs** (Topic 7) - Sangles, sacs, équipement
+---
 
-### 2. Stratégies de cross-selling
-- **Bundles de produits** : Recommander des articles complémentaires (haut + bas de la même collection)
-- **Campagnes saisonnières** :
-  - Été : Mettre en avant le Topic 8 (Protection Solaire)
-  - Automne/Hiver : Promouvoir le Topic 11 (Collection Polaire)
-  - Toute l'année : Pousser le Topic 0 (Produits Organic/Éco)
+## ⚠️ Limites assumées
 
-### 3. Impact business attendu
-| KPI | Actuel | Objectif 3 mois | Mesure |
-|-----|--------|-----------------|--------|
-| **Taux de clic recommandations** | Baseline | +20% | Événements GA sur recommandations |
-| **Taux de conversion** | Baseline | +8% | Achat après clic sur recommandation |
-| **Panier moyen** | Baseline | +10% | Valeur commande avec recommandations |
-| **Temps sur le site** | Baseline | +15% | Durée de session |
-| **Pages par session** | Baseline | +2 pages | Navigation pages produits |
-| **Taux de rebond** | Baseline | -12% | Rebonds sur pages produits |
+1. **13,4 % d'outliers** — c'est le prix à payer pour éviter le cluster hégémonique. Tout paramétrage
+   descendant sous 8 % d'outliers fait basculer 58 % du catalogue dans un groupe unique. Le repli sur
+   la similarité globale ramène malgré tout la couverture du recommandeur à 100 %.
+2. **Silhouette de 0,298** — modeste dans l'absolu, mais attendu sur du TF-IDF à 1000 dimensions et
+   92,78 % de zéros, où les distances cosine sont toutes voisines.
+3. **38 % de variance expliquée** — normal pour 15 composantes sur 1000 features creuses. C'est un
+   indicateur de compression, pas de qualité des topics.
+4. **Similarité purement textuelle** — ni prix, ni stock, ni catégorie officielle, ni comportement
+   utilisateur n'entrent dans le modèle.
+5. **Modèle statique** — DBSCAN n'a pas de méthode `predict` : tout nouveau produit impose de
+   réentraîner le vectorizer et le clustering.
+
+---
+
+## 🚀 Pistes d'industrialisation
+
+- **Court terme** — exposer `find_similar_items` derrière un endpoint `/recommend/{product_id}`,
+  précalculer les listes hors ligne (le catalogue évolue peu), et **mesurer** l'impact par A/B test
+  plutôt que de le postuler.
+- **Moyen terme** — remplacer TF-IDF par des embeddings de phrases (Sentence-BERT) : la similarité ne
+  dépendrait plus du vocabulaire exact, ce qui réduirait mécaniquement le nombre d'outliers. Combiner
+  avec du filtrage collaboratif dès que des données de navigation sont disponibles.
+- **Restructuration du catalogue** — les topics suggèrent des axes transverses aux catégories
+  actuelles : matière (coton bio, mérinos, polaire), technologie (DWR, UPF, Gladiodor) et usage
+  (bagagerie, bain). Un produit relevant de plusieurs axes, ils se prêtent mieux à un système de
+  **filtres à facettes** qu'à un menu arborescent.
+
+> Aucun objectif chiffré d'impact business (CTR, conversion, panier moyen) n'est avancé ici : sans
+> baseline ni test, ce ne seraient que des suppositions. Ces métriques sont à établir lors de l'A/B
+> test de mise en production.
 
 ---
 
 ## 📚 Références
 
-### Algorithmes & Techniques
-- **DBSCAN** : Ester, M., et al. (1996). "A density-based algorithm for discovering clusters"
-- **LSA/TruncatedSVD** : Deerwester, S., et al. (1990). "Indexing by latent semantic analysis"
-- **TF-IDF** : Salton, G., & Buckley, C. (1988). "Term-weighting approaches"
-
-### Documentation des bibliothèques
-- [Documentation scikit-learn](https://scikit-learn.org/stable/)
-- [Documentation spaCy](https://spacy.io/)
-- [Documentation pandas](https://pandas.pydata.org/)
+- **DBSCAN** — Ester, M. *et al.* (1996), *A density-based algorithm for discovering clusters in large spatial databases with noise*
+- **LSA / SVD tronquée** — Deerwester, S. *et al.* (1990), *Indexing by latent semantic analysis*
+- **TF-IDF** — Salton, G. & Buckley, C. (1988), *Term-weighting approaches in automatic text retrieval*
+- **Silhouette** — Rousseeuw, P. (1987), *Silhouettes: a graphical aid to the interpretation and validation of cluster analysis*

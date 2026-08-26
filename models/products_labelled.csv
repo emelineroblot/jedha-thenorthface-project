@@ -1,0 +1,501 @@
+id,title,cluster,main_topic
+1,Active classic boxers,4,3
+2,Active sport boxer briefs,-1,1
+3,Active sport briefs,-1,12
+4,Alpine guide pants,0,1
+5,Alpine wind jkt,0,1
+6,Ascensionist jkt,0,1
+7,Atom,1,7
+8,Print banded betina btm,2,4
+9,Baby micro d-luxe cardigan,-1,1
+10,Baby sun bucket hat,3,1
+11,Baby sunshade top,-1,1
+12,Baggies shorts,3,1
+13,Beach bucket,19,1
+14,Better sweater jkt,9,11
+15,Borderless shorts-11 in.,3,1
+16,Borderless shorts-7 in.,3,6
+17,Bucket hat,-1,1
+18,Cap 1 bottoms,4,3
+19,Cap 1 boxer briefs,4,3
+20,Cap 1 graphic t-shirt,4,3
+21,Cap 1 t-shirt,4,3
+22,Cap 2 t-shirt,4,3
+23,Cap 2 zip neck,4,3
+24,Cap 3 zip neck,4,3
+25,Cap 4 bottoms,4,3
+26,City by the sea t-shirt,5,6
+27,Compound cargo pants,6,2
+28,Compound cargo pants,6,11
+29,Continental shorts,-1,1
+30,Cotton board shorts,-1,2
+31,Crosstown,1,7
+32,Custodian pants,6,2
+33,Deep wading jkt,0,1
+34,Delivery shorts,6,2
+35,Down sweater vest,7,1
+36,Dragoons t-shirt,5,6
+37,Duck pants,6,2
+38,Elias fz sweatshirt,9,2
+39,Elias sweatshirt,9,2
+40,Fezzman shirt,6,14
+41,Fish frenzy t-shirt,5,6
+42,Freewheeler,1,7
+43,Gi ii pants,-1,6
+44,Gi ii shorts,-1,6
+45,Girl's boardie capris,-1,1
+46,Girl's boardie shorts,-1,1
+47,Girl's cotton tank dress,9,2
+48,Going big in b.c. poster,8,10
+49,Great divider,-1,7
+50,Guidewater duffle,-1,7
+51,Guidewater jkt,0,1
+52,Guidewater shorts,3,6
+53,Guidewater vest,-1,1
+54,Highwater pfd vest,18,7
+55,Hip chest pack,18,1
+56,Iceberg t-shirt,5,3
+57,Insulator pants,-1,1
+58,'73 logo t-shirt,5,13
+59,Borderless gi shorts,3,1
+60,Cap 1 graphic tee,4,3
+61,Cap 3 bottoms,4,3
+62,El cap jkt,-1,1
+63,Flying fish t-shirt,5,13
+64,Gpiw classic t-shirt,5,13
+65,Live simply guitar t-shirt,5,13
+66,Synch marsupial,9,10
+67,Torrentshell jkt,0,1
+68,La surfer maria t-shirt,5,6
+69,Lead an examined life poster,8,10
+70,Light and variable surf trunks,-1,1
+71,Live simply bug t-shirt,5,3
+72,Live simply deer t-shirt,5,3
+73,Live simply guitar t-shirt,5,3
+74,Logo hat,19,9
+75,L/s hooded rashguard,10,8
+76,L/s island hopper shirt,6,14
+77,L/s rashguard,10,8
+78,L/s steersman shirt,-1,2
+79,Lw endurance ankle socks,11,5
+80,Lw endurance quarter socks,11,13
+81,Lw hiking crew socks,11,5
+82,Lw r4 jkt,4,1
+83,Lw travel duffel,1,7
+84,Lw travel pack,1,7
+85,M10 jkt,0,1
+86,M10 pants,0,1
+87,Merino 1 crew,12,5
+88,Merino 1 t-shirt,12,5
+89,Merino 2 polo,12,5
+90,Merino 2 t-shirt,12,5
+91,Migration hemp shirt,9,2
+92,Minimalist board shorts-19 in.,3,1
+93,Minimass,1,7
+94,Mlc wheelie,1,7
+95,Mountain island t-shirt,5,6
+96,Nine trails jkt,0,1
+97,Nine trails shorts,0,1
+98,Organic logo t-shirt,5,6
+99,O web belt,-1,1
+100,Paddler board shorts,3,1
+101,Pataloha shirt,9,2
+102,Planer t-shirt,5,3
+103,Platform t-shirt,5,3
+104,Pocket pack,1,7
+105,R1 hoody,4,3
+106,R1 p/o,4,14
+107,Rain shadow pants,0,1
+108,Reg fit organic ctn jeans-long,6,2
+109,Reg fit organic ctn jeans-reg,6,2
+110,Relax fit organic ctn jeans-shor,6,2
+111,Remat,-1,14
+112,Retro grade pants,-1,2
+113,Riverwalker,13,12
+114,Riverwalker,13,12
+115,Rock guide shorts,3,1
+116,Rockpile t-shirt,5,6
+117,Runshade top,10,8
+118,Shop pants,6,2
+119,Shop pants,6,2
+120,Simple guide jkt,0,1
+121,Soaring jkt,6,11
+122,Sonar so no t-shirt,5,3
+123,Special edition pataloha shirt,9,2
+124,Squid t-shirt,5,3
+125,S/s island hopper shirt,6,14
+126,S/s pragmatist shirt,6,2
+127,S/s puckerware shirt,6,14
+128,S/s stretch t,14,2
+129,Sst jkt,0,1
+130,Stormfront duffel 100,-1,7
+131,Stormfront pack,18,7
+132,Stretch polo,14,2
+133,Stretch wading belt,-1,12
+134,Sub divider,-1,7
+135,Surf brim,-1,1
+136,Surf sneaker,13,14
+137,Tech web belt,-1,1
+138,Text logo t-shirt,5,6
+139,The more you know t-shirt,5,6
+140,Three trees shirt,6,2
+141,Torrentshell pants,0,1
+142,Travel belt,-1,1
+143,Traverse jkt,0,1
+144,Trout silhouette t-shirt,5,3
+145,Trucker hat,-1,9
+146,Twenty-three's board shorts,3,1
+147,Ultra shorts,0,1
+148,Ulw hiking crew socks,11,13
+149,Velocity cap,19,13
+150,Watermaster hip highs,15,14
+151,World according to bikers t-shir,5,10
+152,World trout t-shirt,5,10
+153,Watermaster waders,15,14
+154,Watermaster waders,15,14
+155,Active hipster,-1,4
+156,Active mesh bra,-1,4
+157,All-out capris,-1,1
+158,All weather training top,-1,13
+159,Alpine guide pants,0,1
+160,Aravis hoody,9,11
+161,Aravis jkt,9,11
+162,Astrid tank,9,2
+163,Bandha dress,16,2
+164,Bandha top,16,2
+165,Barely bikini,-1,13
+166,Better sweater jkt,9,11
+167,Birdwalk t-shirt,5,6
+168,Borderless capris,3,1
+169,Bouquet t-shirt,5,6
+170,Butterfly logo t-shirt,5,13
+171,Cap 1 bottoms,4,3
+172,Cap 1 t-shirt,4,3
+173,Cap 2 bottoms,4,3
+174,Cap 2 v-neck,4,3
+175,Cap 2 zip neck,4,3
+176,Cap 4 bottoms,4,3
+177,Dala horse t-shirt,5,3
+178,Ditch the car-ride t-shirt,5,3
+179,Down sweater,7,1
+180,El cap jkt,9,1
+181,Elsa top,-1,2
+182,Elsa tunic,-1,2
+183,Gravitee tank,9,2
+184,Guide jkt,0,1
+185,Hills t-shirt,5,6
+186,Inga shorts,6,2
+187,Inter-continental capris,3,1
+188,Inter-continental pants,3,1
+189,Island hemp pants,9,2
+190,Island hemp skirt,9,2
+191,Island hemp top,9,2
+192,Lithia dress,9,2
+193,Lithia pants,9,2
+194,Lithia skirt,14,2
+195,L/s rashguard,10,8
+196,L/s runshade top,10,8
+197,M10 jkt,0,1
+198,Mandeville hoody,-1,2
+199,Margot dress,9,2
+200,Merino 1 graphic t-shirt,12,5
+201,Merino 1 tank,12,5
+202,Merino 2 crew,12,5
+203,Merino 2 dress,12,5
+204,Micro puff vest,7,1
+205,Morning glory capris,-1,1
+206,Morning glory cross-back tank,9,4
+207,Multi use shorts,0,1
+208,Multi use skirt,0,1
+209,Nine trails shorts,0,1
+210,Nine trails vest,0,1
+211,R2 jkt,4,1
+212,Rain shadow jkt,0,1
+213,Rock guide pants,3,1
+214,Rock guide shorts,3,1
+215,Serenity tights,-1,2
+216,Simple guide jkt,0,1
+217,Simple guide pants,0,1
+218,Sleeveless a/c shirt,9,2
+219,Solid adour btm,2,4
+220,Solid betina btm,2,4
+221,Solid bibiana 1 piece,2,4
+222,Solid bibiana top,2,4
+223,Solimar pants,3,6
+224,Solimar shorts,3,6
+225,S/s a/c shirt,9,2
+226,S/s rashguard,10,8
+227,S/s sol patrol shirt,10,8
+228,Sun shelter shirt,10,8
+229,Super cali shorts,6,2
+230,Synch vest,9,10
+231,Tranquila capri leggings,-1,2
+232,Traverse jkt,0,1
+233,Undercover cami,9,2
+234,Vitaliti dress,-1,2
+235,Vitaliti skirt,14,2
+236,Vitaliti tank,14,2
+237,Wheat t-shirt,5,6
+238,Wyoming climbing poster,8,10
+239,Yosemite essence t-shirt,5,3
+240,Print bayonne btm,2,4
+241,Print bibiana tankini,2,4
+242,Print bibiana top,2,4
+243,Print boucau halter top,2,4
+244,Print kupala top,2,4
+245,Runshade t-shirt,10,8
+246,Serenity capris,-1,2
+247,Serenity tights,-1,2
+248,Simply organic polo,9,2
+249,Simply organic tank,9,2
+250,Simply organic tee,9,2
+251,Simply organic top,9,2
+252,Solid boucau halter top,2,4
+253,Solid kupala top,2,4
+254,Solid paries btm,2,4
+255,Solid sunamee btm,2,4
+256,Solimar skirt,3,1
+257,Sol patrol shirt,10,8
+258,Sport top,-1,4
+259,Meridian board shorts,3,1
+260,Merino 1 crew,12,5
+261,Print paries btm,2,4
+262,Print sunamee btm,2,4
+263,R1 full-zip jkt,4,12
+264,R1 p/o,4,14
+265,Merino 1 t-shirt,12,5
+266,Merino 2 bottoms,12,5
+267,Storm light jkt,0,1
+268,Stretch ascent jkt,0,1
+269,Merino 2 t-shirt,12,5
+270,Merino 3 pants,12,5
+271,Morning glory dress,16,4
+272,Morning glory skirt,16,1
+273,Morning glory tights,-1,4
+274,Torrentshell jkt,0,1
+275,Torrentshell pants,0,1
+276,Trampoli t-shirt,5,3
+277,Cap 4 zip neck,4,3
+278,Corinne dress,16,1
+279,Cotton fleece hoody,9,12
+280,Nano puff p/o,7,1
+281,Nine trails jkt,0,1
+282,Down sweater vest,7,1
+283,Drift shirt,6,14
+284,Duway skirt,-1,1
+285,Ester top,-1,2
+286,Freedom to roam t-shirt,5,8
+287,Girona board shorts,3,1
+288,North coast t-shirt,5,4
+289,Owlin around t-shirt,5,6
+290,Pinback top,17,2
+291,Print adour btm,2,4
+292,Hotline top,17,2
+293,Houdini full-zip jkt,0,1
+294,Inga shortie,6,2
+295,Vasana top,17,2
+296,Versatili-tee,9,2
+297,Versatiliti cardi,9,2
+298,Versatiliti tank,9,2
+299,Active boy shorts,-1,4
+300,Active briefs,-1,1
+301,Active classic cami,-1,4
+302,All-time shell,0,1
+303,All-wear capris,6,2
+304,All weather capris,-1,1
+305,Inter-continental pants,3,1
+306,Inter-continental shorts,3,1
+307,Island hemp dress,9,2
+308,Alpine wind jkt,0,1
+309,Aravis 1/4 zip,9,11
+310,Astrid top,9,2
+311,Astrid wrap,9,2
+312,Baggies shorts,3,1
+313,Kamala dress,9,2
+314,Kamala skirt,9,2
+315,Kite town t-shirt,5,6
+316,Barely bra (a/b),-1,4
+317,Barely everyday bra (b/c),-1,4
+318,Barely hipster,-1,13
+319,Symmetry w16 poster,8,10
+320,Synch snap-t,-1,1
+321,Synch vest,9,10
+322,Tarpon t-shirt,5,6
+323,Vitaliti vee,14,2
+324,Vitalti pants,14,2
+325,Wavefarer board shorts,3,1
+326,Thrift shorts,6,2
+327,Torrentshell jkt,0,1
+328,Borderless pants,3,1
+329,Borderless shorts,3,1
+330,Borderless zip-off pants,3,1
+331,Traverse pants,0,1
+332,Traversing auguille d'entreves,8,10
+333,Trout head t-shirt,5,6
+334,Live simply deer t-shirt,5,3
+335,Live simply guitar t-shirt,5,3
+336,Live simply pelican t-shirt,5,3
+337,L/s gravi-tee,9,2
+338,Ultra hw mountaineering socks,11,5
+339,Ultra lw endurance ped socks,11,13
+340,Cap 1 graphic t-shirt,4,3
+341,Cap 1 scoop,4,3
+342,Riverwalker vest,-1,1
+343,Rock guide pants,3,1
+344,Velocity visor,19,1
+345,Versatiliti polo,9,2
+346,Versatiliti tee,9,2
+347,Vintage logo pkt t-shirt,5,6
+348,Runshade t-shirt,10,8
+349,Shelled insulator pants,-1,1
+350,Shop pants,6,2
+351,Rain shadow pants,0,1
+352,Rain shadow trench coat,0,1
+353,Simple guide pants,0,1
+354,Single shot,1,7
+355,Watermaster waders,15,14
+356,S/s a/c shirt,6,2
+357,S/s casitas shirt,6,14
+358,S/s el ray shirt,10,8
+359,Cap 2 cap sleeve,4,3
+360,Cap 2 t-shirt,4,3
+361,S/s rashguard,10,8
+362,S/s sol patrol shirt,10,8
+363,S/s squeaky clean polo shirt,9,2
+364,Nine trails vest,0,1
+365,Organic cotton boxers,-1,2
+366,Organic cotton under tee,5,2
+367,Watermaster waders,15,14
+368,Pack vest,18,7
+369,Stand up shorts-5 in.,6,2
+370,Stand up shorts-7 in.,6,2
+371,Sticks 'n stones morocco poster,8,10
+372,Peregrine t-shirt,5,6
+373,Permit silhouette t-shirt,5,6
+374,Pique fleece 1/4 zip,9,12
+375,Pique vitaliti polo shirt,-1,2
+376,Polo shirt,9,2
+377,Quiet please t-shirt,5,3
+378,R1 full-zip jkt,4,12
+379,Lw guide pants,0,1
+380,Lw r4 jkt,4,1
+381,R2 jkt,4,1
+382,Rain shadow jkt,0,1
+383,Lw everyday socks,11,13
+384,Lw guide pants,0,1
+385,Lw hiking crew liner socks,11,13
+386,Storm light jkt,0,1
+387,Stretch ascent jkt,0,1
+388,Lw sun hoody,10,8
+389,Lw travel courier,1,7
+390,Reg fit organic ctn jeans-short,6,2
+391,Relax fit organic ctn jeans-long,6,2
+392,Relax fit organic ctn jeans-reg,6,2
+393,Lw travel sling,1,7
+394,Lw travel tote,1,7
+395,Wavefarer board shorts-21 in.,3,1
+396,"Wild steelhead, alaska poster",8,10
+397,Wind path t-shirt,5,3
+398,Marlwalker,13,12
+399,Marlwalker pants,3,6
+400,Retro grade shorts,-1,2
+401,Reversible phone home,9,2
+402,River shorts,3,1
+403,Hip pack,1,7
+404,Hooded monk sweatshirt,9,2
+405,Houdini full-zip jkt,0,1
+406,Merino 2 bottoms,12,5
+407,Merino 2 crew,12,5
+408,Baggies shorts,3,1
+409,Boardie shorts,-1,1
+410,Sun glove,10,8
+411,Sun mask,10,8
+412,Sunshade shirt,10,8
+413,Cap 3 crew,4,3
+414,Duality jkt,-1,1
+415,Microburst jkt,0,1
+416,Micro puff vest,7,1
+417,Micro d-luxe cardigan,-1,10
+418,Rashguard,10,8
+419,Sunshade hoody,10,8
+420,Riverwalker,13,12
+421,Freewheeler max,1,7
+422,Friction belt,-1,1
+423,Future of the earth t-shirt,5,3
+424,Torrentshell pants,0,1
+425,Trim brim hat,-1,1
+426,Trucker hat,-1,8
+427,Gi ii zip-off pants,3,6
+428,Girl's baggies shorts,3,1
+429,Girl's beach skirt,2,4
+430,Mlc,1,7
+431,Mlc burrito,1,7
+432,Girl's live simply deer t-shirt,5,13
+433,Girl's live simply seal t-shirt,5,13
+434,Girl's t-back one piece,2,4
+435,Girl's two-piece set,2,4
+436,Lightwire,1,7
+437,Lightwire brief,1,7
+438,Guide jkt,0,1
+439,Guidewater duffle,-1,7
+440,Cap 3 bottoms,4,3
+441,Cap 3 crew,4,3
+442,Cap 3 bottoms,4,3
+443,Cap 3 crew,4,3
+444,Guidewater pants,3,1
+445,Guidewater shirt,3,1
+446,Cap 4 zip neck,4,3
+447,Caribou north wind t-shirt,5,3
+448,Cerro torre one t-shirt,5,6
+449,Logo visor,19,13
+450,Long haul runners,0,1
+451,L/s el ray shirt,10,8
+452,Compound cargo pants,6,11
+453,Compound cargo shorts,6,2
+454,Continental pants,-1,1
+455,Guidewater waders,15,14
+456,Critical mass,1,7
+457,Mw hiking crew socks,11,5
+458,Nano puff p/o,7,1
+459,Araveto 1/4 zip jkt,9,10
+460,Araveto hooded jkt,9,11
+461,Araveto jkt,9,10
+462,Custodian pants,6,2
+463,Custodian pants,6,2
+464,Daily grind,1,7
+465,Baby baggies apron dress,3,1
+466,Baby baggies shorts,3,1
+467,Baby circus t-shirt,5,3
+468,Guidewater waders,15,14
+469,Baby duality jkt,7,1
+470,Baby live simply deer t-shirt,5,3
+471,Baby live simply seal t-shirt,5,3
+472,Double haul,18,7
+473,Down sweater,7,1
+474,Baby synch cardigan,9,10
+475,Baby synch vest,9,10
+476,Baby tag you're it t-shirt,5,3
+477,L/s runshade top,10,8
+478,L/s sol patrol shirt,10,8
+479,Bimini cap,19,1
+480,Borderless messenger shorts,3,1
+481,Duck pants,6,2
+482,Duck pants,6,2
+483,Duck shorts,6,2
+484,Borderless trek pants,3,1
+485,Borderless trek zip-off pants,3,6
+486,Half mass,1,7
+487,Cap 1 crew,4,3
+488,Cap 1 graphic crew,4,3
+489,Fitz roy study t-shirt,5,3
+490,Flyfishing the athabasca poster,8,10
+491,Flying fish 2 t-shirt,5,6
+492,Freedom to roam t-shirt,5,8
+493,'73 logo t-shirt,5,3
+494,Active boxer briefs,4,3
+495,Active briefs,4,3
+496,Cap 2 bottoms,4,3
+497,Cap 2 crew,4,3
+498,All-time shell,0,1
+499,All-wear cargo shorts,6,2
+500,All-wear shorts,6,2
