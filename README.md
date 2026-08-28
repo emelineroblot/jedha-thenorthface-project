@@ -54,7 +54,7 @@ Versions figées dans `requirements.txt`. Python 3.8+.
 ## 🚀 Installation
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/emelineroblot/jedha-thenorthface-project.git
 cd jedha-thenorthface-project
 
 pip install -r requirements.txt
@@ -77,8 +77,15 @@ jedha-thenorthface-project/
 ├── data-thenorthface.csv              # dataset (500 produits)
 ├── thenorthface_ml_analysis.ipynb     # notebook principal
 └── models/                            # artefacts générés par le notebook
-    └── products_labelled.csv          # id, titre, cluster, topic principal
+    ├── products_labelled.csv          # id, titre, cluster, topic principal (versionné)
+    ├── tfidf_vectorizer.joblib        # vectoriseur TF-IDF ajusté (non versionné)
+    ├── dbscan.joblib                  # modèle de clustering (non versionné)
+    └── lsa_model.joblib               # TruncatedSVD du topic modeling (non versionné)
 ```
+
+> Seul `products_labelled.csv` est versionné : c'est le livrable lisible, il suffit à
+> vérifier les résultats sans rien exécuter. Les trois `.joblib` sont des artefacts
+> binaires régénérés par un `Restart & Run All`.
 
 ---
 
